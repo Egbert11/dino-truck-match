@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 function normalizeBasePath(raw?: string): string {
-  const trimmed = (raw ?? '/dino/').trim();
+  const trimmed = (raw ?? '/').trim();
   if (!trimmed || trimmed === '/') return '/';
   const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
   return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
