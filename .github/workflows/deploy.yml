@@ -29,6 +29,8 @@ jobs:
           npm run lint
 
       - name: Build production bundle
+        env:
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/dino/' }}
         run: npm run build
 
       - name: Deploy dist to cloud server via SSH
