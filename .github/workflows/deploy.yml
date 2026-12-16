@@ -53,8 +53,9 @@ jobs:
 
           SSH_PORT="${SERVER_PORT:-22}"
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SERVER_SSH_KEY" > ~/.ssh/id_deploy
+          printf '%s\n' "$SERVER_SSH_KEY" | tr -d '\r' | sed '1s/^\xEF\xBB\xBF//' > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
+          ssh-keygen -l -f ~/.ssh/id_deploy
           ssh-keyscan -p "$SSH_PORT" -H "$SERVER_HOST" >> ~/.ssh/known_hosts
 
           tar -czf - -C dist . | ssh -p "$SSH_PORT" -i ~/.ssh/id_deploy "$SERVER_USER@$SERVER_HOST" \
